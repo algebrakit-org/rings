@@ -26,8 +26,8 @@ jobs:
             exit 1
           fi
           git fetch --no-tags origin akit-main
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/akit-main; then
-            echo "::error::Commit $GITHUB_SHA is not on akit-main"
+          if ! git rev-list --first-parent origin/akit-main | grep -qx "$GITHUB_SHA"; then
+            echo "::error::Commit $GITHUB_SHA is not on the first-parent history of akit-main"
             exit 1
           fi
 
