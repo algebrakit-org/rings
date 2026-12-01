@@ -16,6 +16,20 @@ jobs:
         working-directory: rings
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check source is on akit-main
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "branch" ] && [ "$GITHUB_REF_NAME" != "akit-main" ]; then
+            echo "::error::Publish only from akit-main, not $GITHUB_REF_NAME"
+            exit 1
+          fi
+          git fetch --no-tags origin akit-main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/akit-main; then
+            echo "::error::Commit $GITHUB_SHA is not on akit-main"
+            exit 1
+          fi
 
       - uses: actions/setup-java@v4
         with:
