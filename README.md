@@ -15,8 +15,20 @@ AlgebraKiT fork
 This fork is published as `cc.redberry:rings-algebrakit` to the GitHub Packages Maven registry of `algebrakit-org`.
 
 - Work happens on `akit-main`. Branch from it and open pull requests against it.
-- To release: set a new version in `rings/pom.xml`, merge to `akit-main`, then push a tag `v<version>` on the merge commit on `akit-main`. The `Publish rings-algebrakit` workflow deploys it. A version can be published once; GitHub Packages rejects a second upload of the same version.
-- The workflow's manual "Run workflow" trigger only appears once `akit-main` is the default branch of this repository. Until then, a tag push is the only way to publish.
+- Published versions are immutable. GitHub Packages rejects a second upload of the same version, so a broken release needs a new version number.
+- The `Publish rings-algebrakit` workflow deploys the version in `rings/pom.xml`. It runs on a tag `v<version>`, which must match the pom version exactly, or on a manual run. The manual "Run workflow" trigger only appears once `akit-main` is the default branch of this repository; until then, push a tag.
+- Only `X.Y.Z` and `X.Y.Z-rc.N` versions are published. `-SNAPSHOT` and other suffixes are rejected.
+
+Release candidate, to try a change in the engine before merging it:
+1. On the feature branch, set `rings/pom.xml` to `X.Y.Z-rc.N`, for example `2.5.11-rc.1`.
+2. Push a tag `vX.Y.Z-rc.N` on that commit. A release candidate can be published from any branch.
+3. Pin `X.Y.Z-rc.N` in the engine pull request. For a new candidate after more changes, raise `N`.
+
+Release:
+1. Before merging the feature branch, set `rings/pom.xml` to the final `X.Y.Z`.
+2. Merge it to `akit-main`.
+3. Push a tag `vX.Y.Z` on the merge commit on `akit-main`. A final version is published only from a commit on the first-parent history of `akit-main`.
+4. Pin `X.Y.Z` in the engine pull request before merging it.
 - To consume: add the repository `https://maven.pkg.github.com/algebrakit-org/rings` and a server entry with a token that has `read:packages`. GitHub Packages needs a token for Maven downloads, also for public packages.
 
 Rings is an efficient lightweight library for commutative algebra. Polynomial arithmetic, GCDs, polynomial factorization and Groebner bases are implemented with the use of modern asymptotically fast algorithms. Rings can be easily interacted or embedded in applications via simple API with fully typed hierarchy of algebraic structures and algorithms for commutative algebra. As well, an interactive REPL is also provided. The use of Scala language brings a quite novel powerful strongly typed functional programming model allowing to write short, expressive and fast code for applications. At the same time Rings shows one of the best or even unmatched in some cases performance among existing software for algebraic calculations.
