@@ -9,3 +9,6 @@ HugeHugeGCDinZ.txt.gz
 rings/nb-configuration.xml
 rings/nbactions.xml
 rings/target
+.claude/skills/personal/
+.claude/settings.local.json
+.claude/worktrees/
